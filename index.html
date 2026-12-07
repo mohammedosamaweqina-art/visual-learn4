@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Visual Learn — Learn Differently. See Clearly.</title><link rel="icon" href="/logo.png"><meta name="description" content="Visual Learn — Learn Differently. See Clearly. AI-powered educational visuals from any lesson.">
+<style>
+:root{--bg:#f4f8fd;--card:#fff;--tx:#14233a;--mut:#5b6b82;--bd:#dbe4f0;--a:#2fa8e0;--b:#3b5fd0;--g:linear-gradient(135deg,#2fa8e0,#3b5fd0);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#16223a;--tx:#e8eefb;--mut:#9fb0cc;--bd:#26365a}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#16223a;--tx:#e8eefb;--mut:#9fb0cc;--bd:#26365a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header img{height:48px}.brand b{font-size:1.35rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1.1}.brand small{color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:6px}nav a{padding:6px 12px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:.9rem}nav a.on{background:var(--g);color:#fff}
+main{max-width:980px;margin:0 auto;padding:20px}
+.hero{text-align:center;padding:24px 0}.hero h1{margin:0;font-size:2rem}.hero p{color:var(--mut);max-width:620px;margin:8px auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+.drop{border:2px dashed var(--a);border-radius:14px;padding:24px;text-align:center;cursor:pointer;color:var(--mut)}.drop.has{border-style:solid;color:var(--tx)}
+textarea{width:100%;min-height:110px;margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);color:var(--tx);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips label{border:1px solid var(--bd);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:.9rem}.chips input{display:none}.chips label:has(input:checked){background:var(--g);color:#fff;border-color:transparent}
+button.go{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:600 1rem system-ui,sans-serif;cursor:pointer;width:100%}button:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 16px;cursor:pointer;white-space:nowrap}.tabs button.on{background:var(--g);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.pt{border-top:4px solid var(--a);background:var(--card);border-radius:12px;padding:14px;border-left:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}.pt .e{font-size:1.8rem}.pt h3{margin:4px 0}.pt p{margin:0;color:var(--mut);font-size:.93rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.st{flex:1;min-width:130px;text-align:center;background:var(--g);color:#fff;border-radius:14px;padding:14px}.st b{font-size:1.6rem;display:block}
+.fc{perspective:900px;height:170px;cursor:pointer}.fc div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fc.f div{transform:rotateY(180deg)}.fc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;border-radius:14px;backface-visibility:hidden;border:1px solid var(--bd);background:var(--card)}.fc span+span{transform:rotateY(180deg);background:var(--g);color:#fff}
+.flow{display:flex;flex-direction:column;gap:0}.fl{display:flex;gap:12px}.fl i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.fl div{flex:1;border-left:2px solid var(--a);padding:0 0 18px 14px;margin-left:-30px;padding-left:44px}
+.mm{overflow-x:auto}.mm svg{min-width:720px;width:100%}.err{color:#d64545}
+#ld[hidden]{display:none!important}#ld{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;text-align:center;transition:opacity .4s}#ld img{height:120px;animation:p 1.2s infinite}@keyframes p{50%{transform:scale(1.08)}}
+button.sm{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.9rem}button.sm:hover{border-color:var(--a)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.drop.dg{background:rgba(47,168,224,.12)}#ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-size:.9rem;max-width:90%}.row{display:flex;gap:8px;flex-wrap:wrap}.row .go{flex:1;min-width:200px}footer{text-align:center;color:var(--mut);padding:24px;font-size:.85rem}
+</style></head><body>
+<div id="ld"><div><img src="/logo.png" alt="Visual Learn"><h2 id="lt">Visual Learn</h2><p style="color:var(--mut)" id="ls">Learn Differently. See Clearly.</p></div></div>
+<header><img src="/logo.png" alt="Visual Learn logo"><div class="brand"><b>Visual Learn</b><small>Learn Differently. See Clearly.</small></div><nav><a href="#" id="th" title="Light / dark">🌓</a><a href="#home" class="on" id="n1">Studio</a><a href="#about" id="n2">About</a></nav></header>
+<main id="home">
+<section class="hero"><h1>Turn any lesson into visuals</h1><p>Upload a document, image or paste any text. Visual Learn analyzes it and builds infographics, mind maps, diagrams, summaries and flashcards.</p></section>
+<section class="card"><div class="drop" id="dz">📎 Click to upload a lesson (image, PDF or text file)</div><input type="file" id="fi" accept="image/*,application/pdf,.txt,.md,.csv,.json" hidden>
+<textarea id="tx" placeholder="…or paste any lesson text here"></textarea>
+<div class="chips" id="ch"></div><div class="row"><button class="go" id="go">✨ Create my visuals</button><button class="sm" id="sm">📖 Try a sample lesson</button><button class="sm" id="cl">🗑 Clear</button></div><p class="err" id="er"></p></section>
+<section id="out" hidden><h2 id="ot" style="margin-top:0"></h2><div class="bar"><button class="sm" id="rg">🔄 Regenerate</button><button class="sm" id="dl">⬇️ Download notes</button><button class="sm" id="nw">➕ New lesson</button></div><div class="tabs" id="tb"></div><div id="vw"></div></section>
+</main>
+<main id="about" hidden><section class="card"><h2>About Visual Learn</h2><p>Visual Learn is an AI-powered educational platform. Upload any lesson without picking a subject, grade or curriculum, and it is analyzed automatically and turned into clear, engaging visual study material.</p><p>Supports images, PDFs and text. For Word files, copy the text into the box on the Studio page.</p></section></main>
+<footer>© Visual Learn — Learn Differently. See Clearly.</footer>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K=[["info","📊 Infographic"],["mind","🧠 Mind map"],["flow","🔀 Diagram"],["sum","📝 Summary"],["cards","🃏 Flashcards"]];
+$("ch").innerHTML=K.map(k=>`<label><input type="checkbox" value="${k[0]}" checked>${k[1]}</label>`).join("");
+let file=null,D=null;
+const hideLd=()=>{$("ld").style.opacity=0;setTimeout(()=>{if($("ld").style.opacity==="0")$("ld").hidden=true},400)},showLd=m=>{$("ld").hidden=false;$("ld").style.opacity=1;$("ls").textContent=m};
+const toast=m=>{let d=$("ts");if(!d){d=document.createElement("div");d.id="ts";document.body.appendChild(d)}d.textContent=m;d.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>d.hidden=true,3500)};
+setTimeout(hideLd,900);
+function route(){const a=location.hash==="#about";$("home").hidden=a;$("about").hidden=!a;$("n1").className=a?"":"on";$("n2").className=a?"on":""}
+addEventListener("hashchange",route);route();
+$("th").onclick=e=>{e.preventDefault();const r=document.documentElement,d=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark";r.dataset.theme=d?"light":"dark"};
+const DZ="📎 Click, drag & drop, or paste an image, PDF or text file";
+function setFile(f){file=f||null;$("dz").textContent=file?"✅ "+file.name:DZ;$("dz").classList.toggle("has",!!file);if(file)run()}
+$("dz").textContent=DZ;
+$("dz").onclick=()=>$("fi").click();
+$("fi").onchange=e=>{setFile(e.target.files[0]);e.target.value=""};
+["dragover","dragenter"].forEach(n=>$("dz").addEventListener(n,e=>{e.preventDefault();$("dz").classList.add("dg")}));
+["dragleave","drop"].forEach(n=>$("dz").addEventListener(n,e=>{e.preventDefault();$("dz").classList.remove("dg")}));
+$("dz").addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)setFile(f)});
+addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])][0];if(f&&f.type.startsWith("image/")){e.preventDefault();setFile(f)}});
+$("go").onclick=()=>run();$("rg").onclick=()=>run();
+$("cl").onclick=reset;$("nw").onclick=()=>{reset();scrollTo({top:0,behavior:"smooth"})};
+function reset(){file=null;D=null;$("tx").value="";$("er").textContent="";$("dz").textContent=DZ;$("dz").classList.remove("has");$("out").hidden=true;$("vw").innerHTML=""}
+$("sm").onclick=()=>{file=null;$("dz").textContent=DZ;$("dz").classList.remove("has");$("tx").value="Photosynthesis is the process plants use to turn light into chemical energy. It takes place in chloroplasts, which contain the green pigment chlorophyll. In the light-dependent reactions, chlorophyll absorbs sunlight and splits water into oxygen, protons and electrons. The oxygen is released into the air. The energy captured is stored in ATP and NADPH. In the Calvin cycle, the plant uses ATP and NADPH to convert carbon dioxide into glucose. Glucose feeds the plant and is stored as starch. About 6 molecules of carbon dioxide and 6 molecules of water produce 1 molecule of glucose and 6 molecules of oxygen. Light intensity, temperature and carbon dioxide level all affect the rate of photosynthesis.";run()};
+$("dl").onclick=()=>{if(!D)return;const x=`${D.title}\n\n${D.summary}\n\nKEY POINTS\n${(D.points||[]).map(p=>`- ${p.heading}: ${p.text}`).join("\n")}\n\nSTEPS\n${(D.flow||[]).map((f,i)=>`${i+1}. ${f.step} - ${f.detail}`).join("\n")}\n\nFLASHCARDS\n${(D.cards||[]).map(c=>`Q: ${c.q}\nA: ${c.a}`).join("\n\n")}\n\n— Made with Visual Learn`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([x],{type:"text/plain;charset=utf-8"}));a.download="visual-learn-notes.txt";document.body.appendChild(a);a.click();a.remove();toast("Saved ✅")};
+function local(x){const S=x.replace(/\s+/g," ").match(/[^.!?؟۔\n]+[.!?؟۔]?/g)?.map(s=>s.trim()).filter(s=>s.length>15)||[x.slice(0,200)],W={},stop=/^(the|and|for|that|with|this|from|are|was|were|will|into|its|their|can|has|have|use|uses|all|each|also|which|they|them|these|those|about|than|then|when|what|who|how|why|for|you|your|ال|في|من|على|إلى|عن|هذا|هذه|ذلك|التي|الذي|كان|أن|إن|مع|أو|ثم)$/i;
+ x.toLowerCase().match(/[\p{L}]{4,}/gu)?.forEach(w=>{if(!stop.test(w))W[w]=(W[w]||0)+1});
+ const kw=Object.keys(W).sort((a,b)=>W[b]-W[a]).slice(0,8),em=["💡","🔬","🌍","⚙️","📌","🧩","🎯","📈"],cut=(s,n)=>s.split(" ").slice(0,n).join(" ");
+ const sc=S.map(s=>[s,(s.toLowerCase().match(/[\p{L}]{4,}/gu)||[]).reduce((a,w)=>a+(W[w]||0),0)/Math.sqrt(s.length)]);
+ const top=[...sc].sort((a,b)=>b[1]-a[1]).slice(0,6).map(z=>z[0]),ord=S.filter(s=>top.includes(s));
+ return{title:cut(S[0],8),summary:ord.slice(0,4).join(" "),stats:(x.match(/\d+(\.\d+)?\s?%?/g)||[]).slice(0,4).map(n=>({value:n.trim(),label:"mentioned in the lesson"})),
+ points:ord.map((s,i)=>({emoji:em[i%8],heading:cut(s,4),text:s})),
+ mind:{center:kw[0]||"Lesson",branches:kw.slice(1,6).map(k=>({label:k,children:S.filter(s=>s.toLowerCase().includes(k)).slice(0,3).map(s=>cut(s,4))}))},
+ flow:S.slice(0,6).map((s,i)=>({step:cut(s,5),detail:s})),cards:ord.map(s=>({q:"Explain: "+cut(s,5)+"…",a:s}))}}
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+async function prep(f){if(f.type==="application/pdf")return{media_type:f.type,data:await b64(f)};
+ const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return{media_type:"image/jpeg",data:c.toDataURL("image/jpeg",.85).split(",")[1]}}
+async function run(){
+ $("er").textContent="";const t=$("tx").value.trim();let att=null,body=t;
+ try{
+  if(file){if(file.type.startsWith("image/")||file.type==="application/pdf")att=file;else body=((await file.text()).slice(0,30000)+"\n"+t).trim()}
+  if(!body&&!att){$("er").textContent="Upload a lesson or paste text first.";return}
+  $("go").disabled=true;showLd("Analyzing your lesson…");
+  let r=null,note="";
+  try{const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:body,file:att?await prep(att):null})}),j=await res.json();
+   if(j.data)r=j.data;else{if(att)throw new Error(j.error||"AI request failed");note=j.error||"Quick local analysis."}}
+  catch(e){if(att)throw e;note="AI server unreachable, so this is a quick local analysis."}
+  D=r||local(body);D.mind=D.mind||{center:D.title,branches:[]};D.mind.branches=D.mind.branches||[];
+  show();if(note)toast(note);
+ }catch(e){$("er").textContent="Something went wrong: "+(e&&e.message||e)}
+ $("go").disabled=false;hideLd();
+}
+function show(){
+ const sel=[...document.querySelectorAll("#ch input:checked")].map(i=>i.value);let ks=K.filter(k=>sel.includes(k[0]));if(!ks.length)ks=K;
+ $("out").hidden=false;$("ot").textContent=D.title||"Your lesson";
+ $("tb").innerHTML=ks.map((k,i)=>`<button data-k="${k[0]}" class="${i?"":"on"}">${k[1]}</button>`).join("");
+ $("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("tb").children].forEach(x=>x.classList.toggle("on",x===b));draw(b.dataset.k)};
+ draw(ks[0][0]);$("out").scrollIntoView({behavior:"smooth"});
+}
+function draw(k){const v=$("vw");
+ if(k==="info")v.innerHTML=`<div class="stats">${(D.stats||[]).map(s=>`<div class="st"><b>${E(s.value)}</b>${E(s.label)}</div>`).join("")}</div><div class="grid">${(D.points||[]).map(p=>`<div class="pt"><div class="e">${E(p.emoji)}</div><h3>${E(p.heading)}</h3><p>${E(p.text)}</p></div>`).join("")}</div>`;
+ else if(k==="sum")v.innerHTML=`<div class="card"><p>${E(D.summary)}</p><ul>${(D.points||[]).map(p=>`<li><b>${E(p.heading)}:</b> ${E(p.text)}</li>`).join("")}</ul></div>`;
+ else if(k==="flow")v.innerHTML=`<div class="card flow">${(D.flow||[]).map((f,i)=>`<div class="fl"><i>${i+1}</i><div><b>${E(f.step)}</b><br><span style="color:var(--mut)">${E(f.detail)}</span></div></div>`).join("")}</div>`;
+ else if(k==="cards"){v.innerHTML=`<div class="grid">${(D.cards||[]).map(c=>`<div class="fc"><div><span><b>${E(c.q)}</b></span><span>${E(c.a)}</span></div></div>`).join("")}</div><p style="color:var(--mut)">Tap a card to flip it.</p>`;v.onclick=e=>{const c=e.target.closest(".fc");if(c)c.classList.toggle("f")}}
+ else mind();
+ if(k!=="cards")v.onclick=null}
+function mind(){const m=D.mind||{center:D.title,branches:[]},cx=400,cy=300,n=m.branches.length||1,cl=["#2fa8e0","#3b5fd0","#17a589","#e67e22","#8e44ad","#d64580"],cut=s=>{s=String(s??"");return s.length>24?s.slice(0,23)+"…":s};
+ let s=`<svg viewBox="0 0 800 600" font-family="system-ui,sans-serif" text-anchor="middle">`;
+ m.branches.forEach((b,i)=>{const a=i/n*6.283-1.57,x=cx+Math.cos(a)*165,y=cy+Math.sin(a)*165,c=cl[i%6];
+  s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="3"/>`;
+  (b.children||[]).forEach((ch,j,arr)=>{const a2=a+(j-(arr.length-1)/2)*.42,x2=cx+Math.cos(a2)*295,y2=cy+Math.sin(a2)*250;
+   s+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.5"/><rect x="${x2-60}" y="${y2-13}" width="120" height="26" rx="13" fill="var(--card)" stroke="${c}"/><text x="${x2}" y="${y2+4}" font-size="10.5" fill="var(--tx)">${E(cut(ch))}</text>`});
+  s+=`<rect x="${x-52}" y="${y-16}" width="104" height="32" rx="16" fill="${c}"/><text x="${x}" y="${y+4}" font-size="12" font-weight="700" fill="#fff">${E(cut(b.label))}</text>`});
+ s+=`<ellipse cx="${cx}" cy="${cy}" rx="72" ry="38" fill="url(#g)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#2fa8e0"/><stop offset="1" stop-color="#3b5fd0"/></linearGradient></defs><text x="${cx}" y="${cy+4}" font-size="13" font-weight="700" fill="#fff">${E(cut(m.center))}</text></svg>`;
+ $("vw").innerHTML=`<div class="card mm">${s}</div>`}
+</script></body></html>
