@@ -22,16 +22,16 @@ button.go{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12p
 .flow{display:flex;flex-direction:column;gap:0}.fl{display:flex;gap:12px}.fl i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.fl div{flex:1;border-left:2px solid var(--a);padding:0 0 18px 14px;margin-left:-30px;padding-left:44px}
 .mm{overflow-x:auto}.mm svg{min-width:720px;width:100%}.err{color:#d64545}
 #ld[hidden]{display:none!important}#ld{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;text-align:center;transition:opacity .4s}#ld img{height:120px;animation:p 1.2s infinite}@keyframes p{50%{transform:scale(1.08)}}
-button.sm{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.9rem}button.sm:hover{border-color:var(--a)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.drop.dg{background:rgba(47,168,224,.12)}#ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-size:.9rem;max-width:90%}.row{display:flex;gap:8px;flex-wrap:wrap}.row .go{flex:1;min-width:200px}footer{text-align:center;color:var(--mut);padding:24px;font-size:.85rem}
+button.sm{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.9rem}button.sm:hover{border-color:var(--a)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.drop.dg{background:rgba(47,168,224,.12)}#ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-size:.9rem;max-width:90%}.row{display:flex;gap:8px;flex-wrap:wrap}.video-preview{width:100%;max-width:760px;border-radius:12px;background:#000;display:block;margin:12px auto}.video-note{color:var(--mut);font-size:.9rem}.row .go{flex:1;min-width:200px}footer{text-align:center;color:var(--mut);padding:24px;font-size:.85rem}
 </style></head><body>
 <div id="ld"><div><img src="/logo.png" alt="Visual Learn"><h2 id="lt">Visual Learn</h2><p style="color:var(--mut)" id="ls">Learn Differently. See Clearly.</p></div></div>
 <header><img src="/logo.png" alt="Visual Learn logo"><div class="brand"><b>Visual Learn</b><small>Learn Differently. See Clearly.</small></div><nav><a href="#" id="th" title="Light / dark">🌓</a><a href="#home" class="on" id="n1">Studio</a><a href="#about" id="n2">About</a></nav></header>
 <main id="home">
-<section class="hero"><h1>Turn any lesson into visuals</h1><p>Upload a document, image or paste any text. Visual Learn analyzes it and builds infographics, mind maps, diagrams, summaries and flashcards.</p></section>
+<section class="hero"><h1>Turn any lesson into visuals</h1><p>Upload a document, image or paste any text. Visual Learn creates infographics, mind maps, diagrams, summaries, flashcards and simple lesson videos.</p></section>
 <section class="card"><div class="drop" id="dz">📎 Click to upload a lesson (image, PDF or text file)</div><input type="file" id="fi" accept="image/*,application/pdf,.txt,.md,.csv,.json" hidden>
 <textarea id="tx" placeholder="…or paste any lesson text here"></textarea>
 <div class="chips" id="ch"></div><div class="row"><button class="go" id="go">✨ Create my visuals</button><button class="sm" id="sm">📖 Try a sample lesson</button><button class="sm" id="cl">🗑 Clear</button></div><p class="err" id="er"></p></section>
-<section id="out" hidden><h2 id="ot" style="margin-top:0"></h2><div class="bar"><button class="sm" id="rg">🔄 Regenerate</button><button class="sm" id="dl">⬇️ Download notes</button><button class="sm" id="nw">➕ New lesson</button></div><div class="tabs" id="tb"></div><div id="vw"></div></section>
+<section id="out" hidden><h2 id="ot" style="margin-top:0"></h2><div class="bar"><button class="sm" id="rg">🔄 Regenerate</button><button class="sm" id="dl">⬇️ Download notes</button><button class="sm" id="vid">🎬 Create lesson video</button><button class="sm" id="nw">➕ New lesson</button></div><div class="tabs" id="tb"></div><div id="vw"></div><div id="vidout" class="card" hidden></div></section>
 </main>
 <main id="about" hidden><section class="card"><h2>About Visual Learn</h2><p>Visual Learn is an AI-powered educational platform. Upload any lesson without picking a subject, grade or curriculum, and it is analyzed automatically and turned into clear, engaging visual study material.</p><p>Supports images, PDFs and text. For Word files, copy the text into the box on the Studio page.</p></section></main>
 <footer>© Visual Learn — Learn Differently. See Clearly.</footer>
@@ -57,10 +57,57 @@ $("dz").addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)setFile
 addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])][0];if(f&&f.type.startsWith("image/")){e.preventDefault();setFile(f)}});
 $("go").onclick=()=>run();$("rg").onclick=()=>run();
 $("cl").onclick=reset;$("nw").onclick=()=>{reset();scrollTo({top:0,behavior:"smooth"})};
-function reset(){file=null;D=null;$("tx").value="";$("er").textContent="";$("dz").textContent=DZ;$("dz").classList.remove("has");$("out").hidden=true;$("vw").innerHTML=""}
+function reset(){file=null;D=null;$("vidout").hidden=true;$("vidout").innerHTML="";$("tx").value="";$("er").textContent="";$("dz").textContent=DZ;$("dz").classList.remove("has");$("out").hidden=true;$("vw").innerHTML=""}
 $("sm").onclick=()=>{file=null;$("dz").textContent=DZ;$("dz").classList.remove("has");$("tx").value="Photosynthesis is the process plants use to turn light into chemical energy. It takes place in chloroplasts, which contain the green pigment chlorophyll. In the light-dependent reactions, chlorophyll absorbs sunlight and splits water into oxygen, protons and electrons. The oxygen is released into the air. The energy captured is stored in ATP and NADPH. In the Calvin cycle, the plant uses ATP and NADPH to convert carbon dioxide into glucose. Glucose feeds the plant and is stored as starch. About 6 molecules of carbon dioxide and 6 molecules of water produce 1 molecule of glucose and 6 molecules of oxygen. Light intensity, temperature and carbon dioxide level all affect the rate of photosynthesis.";run()};
 $("dl").onclick=()=>{if(!D)return;const x=`${D.title}\n\n${D.summary}\n\nKEY POINTS\n${(D.points||[]).map(p=>`- ${p.heading}: ${p.text}`).join("\n")}\n\nSTEPS\n${(D.flow||[]).map((f,i)=>`${i+1}. ${f.step} - ${f.detail}`).join("\n")}\n\nFLASHCARDS\n${(D.cards||[]).map(c=>`Q: ${c.q}\nA: ${c.a}`).join("\n\n")}\n\n— Made with Visual Learn`;
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([x],{type:"text/plain;charset=utf-8"}));a.download="visual-learn-notes.txt";document.body.appendChild(a);a.click();a.remove();toast("Saved ✅")};
+// Build a lightweight, downloadable lesson video locally in the browser (no video-generation API).
+$("vid").onclick=makeLessonVideo;
+function makeLessonVideo(){
+ if(!D)return;
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast("Video export is not supported by this browser. Try Chrome or Edge.");return}
+ const scenes=[
+  {tag:"VISUAL LEARN",title:D.title||"Your lesson",body:D.summary||"A visual guide to the lesson."},
+  ...(D.points||[]).map(p=>({tag:p.emoji||"KEY IDEA",title:p.heading||"Key idea",body:p.text||""})),
+  ...(D.flow||[]).map((f,i)=>({tag:"STEP "+(i+1),title:f.step||"Step",body:f.detail||""})),
+  {tag:"REVIEW",title:"What to remember",body:(D.cards||[]).slice(0,3).map(c=>"• "+c.q+"  "+c.a).join("   ")||D.summary||"Lesson complete."}
+ ].filter(x=>x.title||x.body);
+ const canvas=document.createElement("canvas");canvas.width=1280;canvas.height=720;
+ const ctx=canvas.getContext("2d");const stream=canvas.captureStream(30);
+ const types=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+ const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
+ let recorder;try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){toast("This browser cannot export the video format.");return}
+ const chunks=[];const duration=3600;const total=scenes.length*duration;
+ const button=$("vid");button.disabled=true;button.textContent="⏳ Creating video…";
+ $("vidout").hidden=false;$("vidout").innerHTML='<b>Creating your lesson video…</b><p class="video-note" id="vprogress">Preparing slides</p>';
+ const draw=(scene,progress)=>{
+  const g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,"#10233f");g.addColorStop(1,"#244fa8");ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+  ctx.fillStyle="rgba(255,255,255,.08)";ctx.beginPath();ctx.arc(1120,120,250,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(80,700,220,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#72d1f4";ctx.font="600 26px system-ui";ctx.textAlign="center";ctx.direction="ltr";ctx.fillText(scene.tag,640,150);
+  ctx.fillStyle="#ffffff";ctx.font="bold 52px system-ui";wrapCanvas(ctx,scene.title,640,270,1040,68,3);
+  ctx.fillStyle="#e6efff";ctx.font="30px system-ui";wrapCanvas(ctx,scene.body,640,430,1020,48,4);
+  ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(120,650,1040,5);ctx.fillStyle="#73d2f5";ctx.fillRect(120,650,1040*progress,5);
+  ctx.fillStyle="rgba(255,255,255,.75)";ctx.font="18px system-ui";ctx.fillText("Visual Learn  •  Learn Differently. See Clearly.",640,690);
+ };
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ recorder.onerror=()=>{button.disabled=false;button.textContent="🎬 Create lesson video";toast("Video export failed. Please try again.");stream.getTracks().forEach(t=>t.stop())};
+ recorder.onstop=()=>{
+  stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"});
+  if(!blob.size){toast("The video could not be created.");button.disabled=false;button.textContent="🎬 Create lesson video";return}
+  const url=URL.createObjectURL(blob);$("vidout").innerHTML='<b>Your lesson video is ready!</b><video class="video-preview" controls playsinline></video><div class="row"><a class="sm" id="vdownload" download="visual-learn-lesson.webm" style="text-decoration:none">⬇️ Download video</a></div><p class="video-note">Created locally in your browser. No video-generation service or paid video API was used.</p>';
+  $("vidout").querySelector("video").src=url;$("vdownload").href=url;button.disabled=false;button.textContent="🎬 Create lesson video";
+ };
+ let start=0,raf=0;recorder.start(250);
+ const frame=now=>{if(!start)start=now;const elapsed=now-start;const index=Math.min(scenes.length-1,Math.floor(elapsed/duration));const within=(elapsed-index*duration)/duration;draw(scenes[index],elapsed/total);const prog=$("vprogress");if(prog)prog.textContent="Slide "+(index+1)+" of "+scenes.length;if(elapsed>=total){cancelAnimationFrame(raf);recorder.stop();return}raf=requestAnimationFrame(frame)};
+ raf=requestAnimationFrame(frame);
+}
+function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+ const words=String(text||"").split(/\s+/);let line="",lines=[];
+ for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;if(lines.length>=maxLines)break}else line=test}
+ if(lines.length<maxLines&&line)lines.push(line);
+ if(words.length&&lines.length===maxLines&&ctx.measureText(lines[lines.length-1]).width>maxWidth)lines[lines.length-1]=lines[lines.length-1].slice(0,-1)+"…";
+ const top=y-(lines.length-1)*lineHeight/2;lines.forEach((l,i)=>ctx.fillText(l,x,top+i*lineHeight));
+}
 function local(x){const S=x.replace(/\s+/g," ").match(/[^.!?؟۔\n]+[.!?؟۔]?/g)?.map(s=>s.trim()).filter(s=>s.length>15)||[x.slice(0,200)],W={},stop=/^(the|and|for|that|with|this|from|are|was|were|will|into|its|their|can|has|have|use|uses|all|each|also|which|they|them|these|those|about|than|then|when|what|who|how|why|for|you|your|ال|في|من|على|إلى|عن|هذا|هذه|ذلك|التي|الذي|كان|أن|إن|مع|أو|ثم)$/i;
  x.toLowerCase().match(/[\p{L}]{4,}/gu)?.forEach(w=>{if(!stop.test(w))W[w]=(W[w]||0)+1});
  const kw=Object.keys(W).sort((a,b)=>W[b]-W[a]).slice(0,8),em=["💡","🔬","🌍","⚙️","📌","🧩","🎯","📈"],cut=(s,n)=>s.split(" ").slice(0,n).join(" ");
